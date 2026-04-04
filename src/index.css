@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 216 58% 12%;
+    --foreground: 210 20% 90%;
+
+    --card: 216 50% 14%;
+    --card-foreground: 210 20% 90%;
+
+    --popover: 216 50% 14%;
+    --popover-foreground: 210 20% 90%;
+
+    --primary: 174 70% 50%;
+    --primary-foreground: 216 58% 8%;
+
+    --secondary: 216 30% 20%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 216 25% 18%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 174 70% 50%;
+    --accent-foreground: 216 58% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 216 30% 22%;
+    --input: 216 30% 22%;
+    --ring: 174 70% 50%;
+
+    --radius: 0.375rem;
+
+    --sidebar-background: 216 58% 9%;
+    --sidebar-foreground: 210 20% 80%;
+    --sidebar-primary: 174 70% 50%;
+    --sidebar-primary-foreground: 216 58% 8%;
+    --sidebar-accent: 216 40% 16%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 216 30% 18%;
+    --sidebar-ring: 174 70% 50%;
+
+    /* Custom tokens */
+    --navy-deep: 216 58% 8%;
+    --navy-mid: 216 50% 14%;
+    --teal-glow: 174 70% 50%;
+    --teal-dim: 174 40% 30%;
+    --slate-cool: 215 20% 35%;
+    --warning-amber: 38 92% 50%;
+    --success-emerald: 160 84% 39%;
+    --fragile-rose: 0 72% 51%;
+    --resonance-high: 174 90% 55%;
+    --resonance-low: 216 20% 40%;
+    --spectral-variance: 270 50% 55%;
+
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-sans: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+
+  code, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer utilities {
+  .glow-teal {
+    box-shadow: 0 0 20px hsl(174 70% 50% / 0.15), 0 0 60px hsl(174 70% 50% / 0.05);
+  }
+
+  .glow-teal-strong {
+    box-shadow: 0 0 20px hsl(174 70% 50% / 0.3), 0 0 60px hsl(174 70% 50% / 0.1);
+  }
+
+  .text-glow-teal {
+    text-shadow: 0 0 20px hsl(174 70% 50% / 0.5);
+  }
+
+  .border-glow {
+    border-color: hsl(174 70% 50% / 0.3);
+  }
+
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(hsl(216 30% 22% / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(216 30% 22% / 0.5) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-hex-pattern {
+    background-image: radial-gradient(circle, hsl(174 70% 50% / 0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: hsl(216 58% 9%);
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(216 30% 25%);
+    border-radius: 3px;
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE public.sessions ADD COLUMN witness_vault_id uuid REFERENCES public.witness_vaults(id) ON DELETE SET NULL DEFAULT NULL;
