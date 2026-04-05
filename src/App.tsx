@@ -7,6 +7,7 @@ import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { ClientProvider } from "@/contexts/ClientContext";
 import { AppSidebar } from "@/components/AppSidebar";
 import { StatusBar } from "@/components/StatusBar";
+import { DeploymentConfigError } from "@/components/DeploymentConfigError";
 import LoginPage from "@/pages/LoginPage";
 import ChamberOverviewPage from "@/pages/ChamberOverviewPage";
 import IngestionPage from "@/pages/IngestionPage";
@@ -22,6 +23,7 @@ import CaseFolderDetailPage from "@/pages/CaseFolderDetailPage";
 import InsightDashboardPage from "@/pages/InsightDashboardPage";
 import AboutPage from "@/pages/AboutPage";
 import NotFound from "@/pages/NotFound";
+import { supabaseConfigError } from "@/integrations/supabase/client";
 
 const queryClient = new QueryClient();
 
@@ -75,6 +77,10 @@ function AppContent() {
 }
 
 const App = () => {
+  if (supabaseConfigError) {
+    return <DeploymentConfigError />;
+  }
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
