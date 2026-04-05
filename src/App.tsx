@@ -64,10 +64,33 @@ function AppContent() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
-        <div className="text-center">
-          <div className="h-8 w-8 border-2 border-primary/30 border-t-primary rounded-full animate-spin mx-auto mb-4" />
-          <p className="font-mono text-xs text-muted-foreground">INITIALIZING PRATYAKSHA-NET...</p>
+      <div
+        className="flex min-h-screen items-center justify-center flex-col gap-6"
+        style={{ background: "#0B0F14" }}
+      >
+        <div className="relative">
+          {/* Outer ring */}
+          <div
+            className="h-16 w-16 rounded-full border animate-spin"
+            style={{ borderColor: "rgba(0,229,192,0.15)", borderTopColor: "#00E5C0", animationDuration: "1.2s" }}
+          />
+          {/* Inner dot */}
+          <div
+            className="absolute inset-0 flex items-center justify-center"
+          >
+            <div className="h-2 w-2 rounded-full animate-pulse" style={{ background: "#00E5C0" }} />
+          </div>
+        </div>
+        <div className="text-center space-y-1.5">
+          <p
+            className="font-display font-bold text-base"
+            style={{ color: "#E6EDF3", letterSpacing: "-0.02em" }}
+          >
+            PRATYAKSHA-NET
+          </p>
+          <p className="font-mono text-[11px]" style={{ color: "rgba(0,229,192,0.6)", letterSpacing: "0.08em" }}>
+            INITIALIZING RESONANT EVIDENCE LEDGER...
+          </p>
         </div>
       </div>
     );
