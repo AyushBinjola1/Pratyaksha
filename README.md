@@ -32,7 +32,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-ec4899?style=flat-square)](CONTRIBUTING.md)
 
 </div>
----
+
 
 ## What Is This?
 
